@@ -4,15 +4,16 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="" />
+    <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}" />
     <meta name="author" content="devbusters" />
-    <title>Blog - Devbusters</title>
+    <title>{% if page.title and page.title != site.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
     <!-- Favicon-->
     <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
     <!-- Bootstrap icons-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
     <!-- Core theme CSS (includes Bootstrap)-->
     <link href="/assets/css/styles.css" rel="stylesheet" />
+    {% include rum.html %}
 </head>
 
 <body class="d-flex flex-column">
@@ -70,12 +71,6 @@
                             </a>
                         </div> -->
 
-                        <div class="text-end mb-5 mb-xl-0">
-                            <a class="text-decoration-none" href="#!">
-                                More news
-                                <i class="bi bi-arrow-right"></i>
-                            </a>
-                        </div>
                     </div>
                     <div class="col-xl-4">
                         <div class="card border-0 h-100">
@@ -86,13 +81,11 @@
                                         <p class="text-muted mb-4">
                                             For press inquiries, email us at
                                             <br />
-                                            <a href="#!">press@domain.com</a>
+                                            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
                                         </p>
                                         <div class="h6 fw-bolder">Follow us</div>
                                         <a class="fs-5 px-2 link-dark" href="https://twitter.com/devbusters"><i class="bi-twitter"></i></a>
                                         <!-- <a class="fs-5 px-2 link-dark" href="#!"><i class="bi-facebook"></i></a> -->
-                                        <a class="fs-5 px-2 link-dark" href="#!"><i class="bi-linkedin"></i></a>
-                                        <a class="fs-5 px-2 link-dark" href="#!"><i class="bi-youtube"></i></a>
                                     </div>
                                 </div>
                             </div>
@@ -101,6 +94,7 @@
                 </div>
             </div>
         </section>
+        {% if site.posts.size > 1 %}
         <!-- Blog preview section-->
         <section class="py-5">
             <div class="container px-5">
@@ -134,14 +128,9 @@
                     {% endfor %}
 
                 </div>
-                <div class="text-end mb-5 mb-xl-0">
-                    <a class="text-decoration-none" href="#!">
-                        More stories
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
             </div>
         </section>
+        {% endif %}
     </main>
     <!-- Footer -->
     {% include footer.html%}
